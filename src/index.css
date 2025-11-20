@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.geist-ui.dev/geist-sans/geist-sans.css');
+@import url('https://fonts.geist-ui.dev/geist-mono/geist-mono.css');
+@import "tailwindcss"; 
+
+/* src/index.css */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); } /* Move exactly one copy of the content */
+}
+
+html {
+  overflow-x: hidden;
+  width: 100%; /* Ensure the root element doesn't expand beyond the viewport */
+}
+@layer utilities {
+  .animate-marquee {
+    /* Adjust duration for speed */
+    animation: marquee-scroll 40s linear infinite; 
+  }
+}
+@keyframes orbit {
+  from {
+    transform: rotate(0deg) translateX(140px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(140px) rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+  transform-origin: center;
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 25s linear infinite;
+}
+
+.hover\:pause:hover {
+  animation-play-state: paused;
+}
